@@ -311,9 +311,11 @@
         // manipulate toastElement (toastEl) and toastElementBody (toastBody)
 
         // TODO: reset toastEl before adding/replacing colors
+        toastEl.classList.remove('bg-success');
+        toastEl.classList.remove('bg-danger');
+
         // interpolated string to set the background color of the toast
         toastEl.classList.add(`bg-${bgColor}`);
-        // toastEl.classList.add("bg-success");
         toastEl.classList.add("text-white");
         toastBody.textContent = msg;
 
@@ -322,6 +324,32 @@
         const toast = new bootstrap.Toast(toastEl);
         toast.show();
       }
+
+      // **********************************************************
+      // IIFE to render invalid feedback for each invalid input box
+      // **********************************************************
+      (() => {
+        "use strict";
+
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        const forms = document.querySelectorAll(".needs-validation");
+
+        // Loop over them and prevent submission
+        Array.from(forms).forEach((form) => {
+          form.addEventListener(
+            "submit",
+            (event) => {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+
+              form.classList.add("was-validated");
+            },
+            false
+          );
+        });
+      })();
     </script>
   </body>
 </html>
